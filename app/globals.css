@@ -56,3 +56,134 @@ hr {
   background: #f97316;
   color: #141412;
 }
+
+/* ──────────────────────────────────────────────
+   Editorial flourishes
+   ────────────────────────────────────────────── */
+
+/* Drop cap — used on the opening manifesto paragraph */
+.drop-cap::first-letter {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 5.5rem;
+  line-height: 0.85;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-orange);
+  float: left;
+  margin: 0.35rem 0.75rem -0.25rem 0;
+  padding-top: 0.1rem;
+}
+
+/* Small caps for editorial labels */
+.small-caps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+
+/* Editorial rule with centered ornament */
+.rule-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--color-charcoal-4);
+}
+.rule-ornament::before,
+.rule-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+.rule-ornament > .ornament {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--color-orange);
+  letter-spacing: 0.5em;
+  padding-right: 0;
+}
+
+/* Masthead/Issue tag */
+.masthead-tag {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.6875rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-cream-3);
+}
+
+/* Underline with thicker baseline used for links */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+  color: var(--color-cream);
+  text-decoration: none;
+}
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Subtle paper texture for cards — feels less digital */
+.paper {
+  background-color: var(--color-charcoal-2);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(240, 235, 224, 0.015) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+/* Handwritten-feel signature */
+.signature {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Number ornament for sections — large, hairline serif */
+.section-numeral {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-feature-settings: "lnum";
+}
+
+/* Reveal animation utility */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: fade-up 0.8s ease-out both;
+}
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal-delay-4 { animation-delay: 0.4s; }
+
+/* Marquee for "as cooked by" strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}

@@ -24,7 +24,7 @@ Most recipe apps start with the dish. You search for "spaghetti carbonara", you 
 
 **We built Commis Chef to start with your pantry.**
 
-Tell us what you have — by typing, scanning, photographing, or saying it aloud — and we'll show you what you can cook tonight, ranked by how well your pantry matches each recipe. Not by what's trending.
+Tell us what you have — by typing, scanning a barcode, photographing your fridge, or saying it aloud — and we'll show you what you can cook tonight, ranked by how well your pantry matches each recipe. Not by what's trending.
 
 It sounds simple because it is. That's the point.
 
@@ -57,7 +57,7 @@ The problem: you say "spring onions", a recipe says "scallions", Spoonacular say
 
 ## The dataset
 
-We maintain a canonical dataset of 519 ingredients — every common item a home cook might have, normalised to a single name, with aliases for every regional variation, American English vs British English, and common colloquialisms.
+We maintain a canonical dataset of 932 ingredients across 27 categories — every common item a home cook might have, normalised to a single name, with aliases for every regional variation, American English vs British English, and common colloquialisms.
 
 When you add "courgette" to your pantry, we resolve it to ingredient ID 42. When a recipe uses "zucchini", we resolve that to ID 42. Your pantry matches the recipe even though the words are different.
 
@@ -84,7 +84,7 @@ When we check whether a pantry ingredient matches a recipe ingredient, we use a 
 
 This means that even if you added "parmesan" and the recipe says "Parmigiano Reggiano", we'll match them if both resolved to the same dataset entry — ID 187, if you're curious.
 
-The debug mode in the app (Settings → Developer) shows you the dataset IDs on every pantry ingredient and every recipe ingredient, so you can see exactly what's matching and what isn't.`,
+The debug mode in the app (Settings → Developer) shows you the dataset ID on every pantry ingredient and every recipe ingredient, so you can see exactly what's matching and what isn't — useful when something that should match isn't.`,
   },
   {
     slug: 'five-recipes-five-ingredients',
